@@ -1,0 +1,24 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the monorepo and core package": [
+      {
+        "executionId": "c3f01bdf-c293-42c3-9d0a-7e111af68a50",
+        "chatSessionId": "sess_a918df54-a554-4a16-8992-8da406ee730c",
+        "timestamp": 1796226581366
+      },
+      {
+        "executionId": "c3f01bdf-c293-42c3-9d0a-7e111af68a50",
+        "chatSessionId": "sess_a918df54-a554-4a16-8992-8da406ee730c",
+        "timestamp": 1796227075478
+      }
+    ],
+    "2.1 Write `src/types.ts` exactly as in design.md.": [
+      {
+        "executionId": "b305ddf2-a768-48fd-a02a-e7e7b28d83a1",
+        "chatSessionId": "sess_7ba80ae4-77b9-4a78-b5ee-84d12fd4894b",
+        "timestamp": 1796227168166
+      }
+    ]
+  }
+}

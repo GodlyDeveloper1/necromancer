@@ -1,12 +1,12 @@
 # Implementation Plan: Necromancer Core
 
-- [ ] 1. Scaffold the monorepo and core package
+- [x] 1. Scaffold the monorepo and core package
   - Root `package.json` (private, `"type": "module"`, workspaces `packages/*`, `web`), `tsconfig.base.json` (strict, ES2022, NodeNext), `.gitignore` (node_modules, dist, .vercel — NOT .kiro), `.nvmrc` with `20`.
   - `packages/core` with tsup, vitest, fast-check; `npm test -w @necromancer/core` runs green with one smoke test.
   - _Requirements: 1.1_
 
-- [ ] 2. Types and VirtualRepo adapters
-  - [ ] 2.1 Write `src/types.ts` exactly as in design.md.
+- [~] 2. Types and VirtualRepo adapters
+  - [-] 2.1 Write `src/types.ts` exactly as in design.md.
     - _Requirements: 1.1, 2.1, 3.5_
   - [ ] 2.2 Implement `fromDisk(path)` with the skip list and 300 KB / text-extension filter.
     - _Requirements: 1.1_
