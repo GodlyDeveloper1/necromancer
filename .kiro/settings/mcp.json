@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "necromancer": {
+      "command": "node",
+      "args": ["packages/mcp/dist/necromancer-mcp.js"],
+      "env": {},
+      "disabled": true,
+      "autoApprove": ["autopsy", "explain", "drift"]
+    }
+  }
+}

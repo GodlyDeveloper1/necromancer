@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Necromancer eats its own cooking",
+      "description": "Once the MCP server is enabled, run Necromancer's own drift check against this repo's public API whenever the core index changes.",
+      "trigger": "FileSave",
+      "matcher": "packages/core/src/index\\.ts$",
+      "enabled": false,
+      "action": {
+        "type": "agent",
+        "prompt": "Call the necromancer `drift` MCP tool with target set to packages/core. If any export was removed compared with packages/core/necromancer.soul.json, warn me in one short paragraph and name the export. If the soul file does not exist yet, call `exhume` with outDir packages/core and force false first, then run drift."
+      }
+    }
+  ]
+}

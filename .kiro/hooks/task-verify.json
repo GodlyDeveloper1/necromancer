@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify after each spec task",
+      "description": "After Kiro finishes a spec task, build and test the whole workspace so no task is marked done on a red build.",
+      "trigger": "PostTaskExecution",
+      "action": { "type": "command", "command": "npm run build --if-present && npm test --if-present" },
+      "timeout": 300
+    }
+  ]
+}

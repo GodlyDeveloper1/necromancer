@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Grimoire guard",
+      "description": "Every new detector rule must come with a fixture test. Fires when the rules file changes.",
+      "trigger": "FileSave",
+      "matcher": "packages/core/src/grimoire/rules\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "The grimoire (packages/core/src/grimoire/rules.ts) just changed. Compare the rule ids in that file with the rule ids asserted in packages/core/test. For any rule id that has no test, add a minimal fixture and a test that proves the rule matches it and does not match the alive-esm fixture. Keep rule ids stable; never rename an existing id."
+      }
+    }
+  ]
+}

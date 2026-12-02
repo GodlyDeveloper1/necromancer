@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run core tests on save",
+      "description": "Keeps the autopsy and soul extraction honest: runs the core test suite whenever a core source or test file is saved.",
+      "trigger": "FileSave",
+      "matcher": "packages/core/(src|test)/.*\\.ts$",
+      "action": { "type": "command", "command": "npm test -w @necromancer/core --silent" },
+      "timeout": 120
+    }
+  ]
+}
