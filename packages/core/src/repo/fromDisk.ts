@@ -96,7 +96,7 @@ async function walk(dir: string, relDir: string, files: Map<string, string>, war
     const abs = join(dir, entry.name);
     const rel = relDir ? `${relDir}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      if (SKIP_DIRS.has(entry.name)) continue;
+      if (SKIP_DIRS.has(entry.name) || /^(build|coverage|\.vite|\.next|\.vercel)$|-dist$/.test(entry.name)) continue;
       await walk(abs, rel, files, warnings);
     } else if (entry.isFile()) {
       const { include, warning } = await admits(abs, rel);

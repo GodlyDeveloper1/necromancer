@@ -324,7 +324,9 @@ export function extractSoul(repo: VirtualRepo): Soul {
   const classes = new Set<string>();
   const ids = new Set<string>();
 
-  const files = [...repo.files.keys()].filter((p) => SCAN_RE.test(p)).sort();
+  // Tests and fixtures are not part of the public contract.
+  const isTestPath = (p: string) => /(^|\/)(test|tests|__tests__|spec|fixtures)\//.test(p) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(p);
+  const files = [...repo.files.keys()].filter((p) => SCAN_RE.test(p) && !isTestPath(p)).sort();
 
   for (const file of files) {
     const src = repo.files.get(file)!;

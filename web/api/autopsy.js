@@ -1823,7 +1823,8 @@ function extractSoul(repo) {
   const rawEntries = [];
   const classes = /* @__PURE__ */ new Set();
   const ids = /* @__PURE__ */ new Set();
-  const files = [...repo.files.keys()].filter((p) => SCAN_RE.test(p)).sort();
+  const isTestPath = (p) => /(^|\/)(test|tests|__tests__|spec|fixtures)\//.test(p) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(p);
+  const files = [...repo.files.keys()].filter((p) => SCAN_RE.test(p) && !isTestPath(p)).sort();
   for (const file of files) {
     const src = repo.files.get(file);
     rawEntries.push(...findEntries(file, src));
