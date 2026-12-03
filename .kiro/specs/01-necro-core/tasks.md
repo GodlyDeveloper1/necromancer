@@ -5,14 +5,14 @@
   - `packages/core` with tsup, vitest, fast-check; `npm test -w @necromancer/core` runs green with one smoke test.
   - _Requirements: 1.1_
 
-- [~] 2. Types and VirtualRepo adapters
-  - [-] 2.1 Write `src/types.ts` exactly as in design.md.
+- [x] 2. Types and VirtualRepo adapters
+  - [x] 2.1 Write `src/types.ts` exactly as in design.md.
     - _Requirements: 1.1, 2.1, 3.5_
-  - [ ] 2.2 Implement `fromDisk(path)` with the skip list and 300 KB / text-extension filter.
+  - [x] 2.2 Implement `fromDisk(path)` with the skip list and 300 KB / text-extension filter.
     - _Requirements: 1.1_
-  - [ ] 2.3 Implement `fromGitHub(url)`: parse owner/repo/ref, fetch `https://codeload.github.com/<o>/<r>/tar.gz/<ref|HEAD>`, stream through `tar` in memory, strip the top folder, enforce 25 MB / 4,000 files; fetch `api.github.com/repos/<o>/<r>` for meta, warnings on 403/404.
+  - [x] 2.3 Implement `fromGitHub(url)`: parse owner/repo/ref, fetch `https://codeload.github.com/<o>/<r>/tar.gz/<ref|HEAD>`, stream through `tar` in memory, strip the top folder, enforce 25 MB / 4,000 files; fetch `api.github.com/repos/<o>/<r>` for meta, warnings on 403/404.
     - _Requirements: 1.2, 1.3, 1.4_
-  - [ ] 2.4 Unit tests for URL parsing and limit errors (mock fetch).
+  - [x] 2.4 Unit tests for URL parsing and limit errors (mock fetch).
     - _Requirements: 1.2, 1.4_
 
 - [ ] 3. Grimoire and autopsy

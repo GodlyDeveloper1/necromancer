@@ -5,3 +5,6 @@ export function packageName(): string {
   return '@necromancer/core';
 }
 export * from './types.js';
+export { fromDisk } from './repo/fromDisk.js';
+export { fromGitHub, parseGitHubUrl } from './repo/fromGitHub.js';
+export type { FromGitHubOptions, GitHubCoords } from './repo/fromGitHub.js';

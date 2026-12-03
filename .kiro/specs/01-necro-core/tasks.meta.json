@@ -18,6 +18,59 @@
         "executionId": "b305ddf2-a768-48fd-a02a-e7e7b28d83a1",
         "chatSessionId": "sess_7ba80ae4-77b9-4a78-b5ee-84d12fd4894b",
         "timestamp": 1796227168166
+      },
+      {
+        "executionId": "b305ddf2-a768-48fd-a02a-e7e7b28d83a1",
+        "chatSessionId": "sess_7ba80ae4-77b9-4a78-b5ee-84d12fd4894b",
+        "timestamp": 1796227275509
+      }
+    ],
+    "2.2 Implement `fromDisk(path)` with the skip list and 300 KB / text-extension filter.": [
+      {
+        "executionId": "b305ddf2-a768-48fd-a02a-e7e7b28d83a1",
+        "chatSessionId": "sess_7ba80ae4-77b9-4a78-b5ee-84d12fd4894b",
+        "timestamp": 1796227280131
+      },
+      {
+        "executionId": "a3b80173-5269-4c86-b6ed-603848092397",
+        "chatSessionId": "sess_f08b548c-5a44-4e4d-947e-f920ca07f6fa",
+        "timestamp": 1796227345510
+      },
+      {
+        "executionId": "a3b80173-5269-4c86-b6ed-603848092397",
+        "chatSessionId": "sess_f08b548c-5a44-4e4d-947e-f920ca07f6fa",
+        "timestamp": 1796231630511
+      }
+    ],
+    "2.3 Implement `fromGitHub(url)`: parse owner/repo/ref, fetch `https://codeload.github.com/<o>/<r>/tar.gz/<ref|HEAD>`, stream through `tar` in memory, strip the top folder, enforce 25 MB / 4,000 files; fetch `api.github.com/repos/<o>/<r>` for meta, warnings on 403/404.": [
+      {
+        "executionId": "3c3681f9-9e60-41b1-b40e-7dd5d0d06c8c",
+        "chatSessionId": "sess_b3c08745-cb5d-4ac2-8677-0c756f297b52",
+        "timestamp": 1796231682747
+      },
+      {
+        "executionId": "3c3681f9-9e60-41b1-b40e-7dd5d0d06c8c",
+        "chatSessionId": "sess_b3c08745-cb5d-4ac2-8677-0c756f297b52",
+        "timestamp": 1796281716482
+      }
+    ],
+    "2.4 Unit tests for URL parsing and limit errors (mock fetch).": [
+      {
+        "executionId": "6377e45a-942e-4ce6-a981-22a8f71e9a7a",
+        "chatSessionId": "sess_bbb7d0e9-4e84-492b-a735-d8bc6554dabe",
+        "timestamp": 1796290824687
+      },
+      {
+        "executionId": "6377e45a-942e-4ce6-a981-22a8f71e9a7a",
+        "chatSessionId": "sess_bbb7d0e9-4e84-492b-a735-d8bc6554dabe",
+        "timestamp": 1796291894108
+      }
+    ],
+    "2. Types and VirtualRepo adapters": [
+      {
+        "executionId": "6377e45a-942e-4ce6-a981-22a8f71e9a7a",
+        "chatSessionId": "sess_bbb7d0e9-4e84-492b-a735-d8bc6554dabe",
+        "timestamp": 1796291894409
       }
     ]
   }
