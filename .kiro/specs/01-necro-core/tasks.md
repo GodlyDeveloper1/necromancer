@@ -15,16 +15,16 @@
   - [x] 2.4 Unit tests for URL parsing and limit errors (mock fetch).
     - _Requirements: 1.2, 1.4_
 
-- [ ] 3. Grimoire and autopsy
-  - [ ] 3.1 Create the simpleweather fixture in `test/fixtures/simpleweather/` (plugin JS, gulpfile.js, index.html, package.json, bower.json, MIT-LICENSE.txt) from github.com/monkeecreate/jquery.simpleWeather.
+- [x] 3. Grimoire and autopsy
+  - [x] 3.1 Create the simpleweather fixture in `test/fixtures/simpleweather/` (plugin JS, gulpfile.js, index.html, package.json, bower.json, MIT-LICENSE.txt) from github.com/monkeecreate/jquery.simpleWeather.
     - _Requirements: 2.2_
-  - [ ] 3.2 Implement `lineMatcher` and every rule in the design table in `src/grimoire/rules.ts`.
+  - [x] 3.2 Implement `lineMatcher` and every rule in the design table in `src/grimoire/rules.ts`.
     - _Requirements: 2.2_
-  - [ ] 3.3 Implement `runAutopsy`: run rules, sort findings (severity, file, line), derive `causeOfDeath`, `vitality`, `counts`, `epitaph`.
+  - [x] 3.3 Implement `runAutopsy`: run rules, sort findings (severity, file, line), derive `causeOfDeath`, `vitality`, `counts`, `epitaph`.
     - _Requirements: 2.1, 2.3, 2.4, 2.5_
-  - [ ] 3.4 Fixture test: simpleweather autopsy contains `dead-host:yql`, `dead-host:yimg-weather`, `build:gulp3-array-deps`, `insecure:http-script`, `net:jsonp`, `build:bower`, `deps:latest-pin`; cause of death is `dead-host:yql`; alive-esm has vitality 100.
+  - [x] 3.4 Fixture test: simpleweather autopsy contains `dead-host:yql`, `dead-host:yimg-weather`, `build:gulp3-array-deps`, `insecure:http-script`, `net:jsonp`, `build:bower`, `deps:latest-pin`; cause of death is `dead-host:yql`; alive-esm has vitality 100.
     - _Requirements: 2.2, 2.3_
-  - [ ] 3.5 Property tests 1 (determinism), 2 (vitality bounds), 3 (evidence is real) with fast-check arbitraries that build random VirtualRepos seeded with dead-host snippets.
+  - [x] 3.5 Property tests 1 (determinism), 2 (vitality bounds), 3 (evidence is real) with fast-check arbitraries that build random VirtualRepos seeded with dead-host snippets.
     - _Requirements: 2.1, 2.4, 2.6_
 
 - [ ] 4. Soul extraction

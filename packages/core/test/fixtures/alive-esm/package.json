@@ -1,0 +1,17 @@
+{
+  "name": "alive-esm",
+  "version": "1.0.0",
+  "description": "A modern ESM module that fetches weather from Open-Meteo.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "openmeteo": "^3.2.1"
+  },
+  "devDependencies": {
+    "vitest": "^1.6.0"
+  },
+  "license": "MIT"
+}

@@ -82,6 +82,73 @@
         "chatSessionId": "sess_bbb7d0e9-4e84-492b-a735-d8bc6554dabe",
         "timestamp": 1796291894409
       }
+    ],
+    "3.1 Create the simpleweather fixture in `test/fixtures/simpleweather/` (plugin JS, gulpfile.js, index.html, package.json, bower.json, MIT-LICENSE.txt) from github.com/monkeecreate/jquery.simpleWeather.": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796294627308
+      },
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796300172037
+      }
+    ],
+    "3.2 Implement `lineMatcher` and every rule in the design table in `src/grimoire/rules.ts`.": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796300176583
+      },
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301279635
+      }
+    ],
+    "3.3 Implement `runAutopsy`: run rules, sort findings (severity, file, line), derive `causeOfDeath`, `vitality`, `counts`, `epitaph`.": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301285323
+      },
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301570239
+      }
+    ],
+    "3.4 Fixture test: simpleweather autopsy contains `dead-host:yql`, `dead-host:yimg-weather`, `build:gulp3-array-deps`, `insecure:http-script`, `net:jsonp`, `build:bower`, `deps:latest-pin`; cause of death is `dead-host:yql`; alive-esm has vitality 100.": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301573937
+      },
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301858733
+      }
+    ],
+    "3.5 Property tests 1 (determinism), 2 (vitality bounds), 3 (evidence is real) with fast-check arbitraries that build random VirtualRepos seeded with dead-host snippets.": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796301863661
+      },
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796302008064
+      }
+    ],
+    "3. Grimoire and autopsy": [
+      {
+        "executionId": "c6cc88fc-79f3-4b63-a096-525cf958162a",
+        "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
+        "timestamp": 1796302008375
+      }
     ]
   }
 }
