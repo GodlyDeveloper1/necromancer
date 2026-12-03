@@ -27,36 +27,36 @@
   - [x] 3.5 Property tests 1 (determinism), 2 (vitality bounds), 3 (evidence is real) with fast-check arbitraries that build random VirtualRepos seeded with dead-host snippets.
     - _Requirements: 2.1, 2.4, 2.6_
 
-- [ ] 4. Soul extraction
-  - [ ] 4.1 Implement brace-depth scanner utilities (`findBlock`, `topLevelPairs`).
+- [x] 4. Soul extraction
+  - [x] 4.1 Implement brace-depth scanner utilities (`findBlock`, `topLevelPairs`).
     - _Requirements: 3.2_
-  - [ ] 4.2 Implement entry-point detection, options, payload shapes (with one nested level), DOM hints.
+  - [x] 4.2 Implement entry-point detection, options, payload shapes (with one nested level), DOM hints.
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
-  - [ ] 4.3 Fixture test: simpleweather soul has entry `simpleWeather` (jquery-plugin) with options `location, woeid, unit, success, error` and payload `weather` including `temp, high, low, city, region, wind.speed, wind.direction, alt.temp, forecast`.
+  - [x] 4.3 Fixture test: simpleweather soul has entry `simpleWeather` (jquery-plugin) with options `location, woeid, unit, success, error` and payload `weather` including `temp, high, low, city, region, wind.speed, wind.direction, alt.temp, forecast`.
     - _Requirements: 3.1, 3.2, 3.3_
-  - [ ] 4.4 Property test 4 (soul round-trip, sorted keys).
+  - [x] 4.4 Property test 4 (soul round-trip, sorted keys).
     - _Requirements: 3.5_
 
-- [ ] 5. Exhume
-  - [ ] 5.1 EARS builder + requirements.md renderer (groups by ruleId, soul requirement, platform requirement, tests requirement).
+- [x] 5. Exhume
+  - [x] 5.1 EARS builder + requirements.md renderer (groups by ruleId, soul requirement, platform requirement, tests requirement).
     - _Requirements: 4.1_
-  - [ ] 5.2 design.md renderer (before/after, cure table, correctness properties per payload and per conversion function such as `getAltTemp`).
+  - [x] 5.2 design.md renderer (before/after, cure table, correctness properties per payload and per conversion function such as `getAltTemp`).
     - _Requirements: 4.2_
-  - [ ] 5.3 tasks.md renderer with ordering rules and `_Requirements:_` lines.
+  - [x] 5.3 tasks.md renderer with ordering rules and `_Requirements:_` lines.
     - _Requirements: 4.3_
-  - [ ] 5.4 Steering renderers (product, tech, structure, soul with `inclusion: always`), hook renderer, death certificate `NECROMANCER.md`, `necromancer.soul.json`.
+  - [x] 5.4 Steering renderers (product, tech, structure, soul with `inclusion: always`), hook renderer, death certificate `NECROMANCER.md`, `necromancer.soul.json`.
     - _Requirements: 4.4, 4.5_
-  - [ ] 5.5 `exhume()` returning FileMap + `planWrites(fileMap, existingPaths, {force})`.
+  - [x] 5.5 `exhume()` returning FileMap + `planWrites(fileMap, existingPaths, {force})`.
     - _Requirements: 4.6_
-  - [ ] 5.6 Snapshot test of the full exhumation for the simpleweather fixture.
+  - [x] 5.6 Snapshot test of the full exhumation for the simpleweather fixture.
     - _Requirements: 4.1, 4.2, 4.3, 4.7_
-  - [ ] 5.7 Property tests 1 (byte-identical exhume) and 6 (no overwrite).
+  - [x] 5.7 Property tests 1 (byte-identical exhume) and 6 (no overwrite).
     - _Requirements: 4.6, 4.7_
 
-- [ ] 6. Drift
-  - [ ] 6.1 Implement soul flattening and `drift(stored, repo)` with relapse detection.
+- [x] 6. Drift
+  - [x] 6.1 Implement soul flattening and `drift(stored, repo)` with relapse detection.
     - _Requirements: 5.1, 5.2, 5.3_
-  - [ ] 6.2 Property test 5 (drift identity and single-removal).
+  - [x] 6.2 Property test 5 (drift identity and single-removal).
     - _Requirements: 5.1, 5.3_
 
-- [ ] 7. Checkpoint — run `npm test -w @necromancer/core`; all tests and property tests pass; build emits ESM + d.ts.
+- [x] 7. Checkpoint — run `npm test -w @necromancer/core`; all tests and property tests pass; build emits ESM + d.ts.

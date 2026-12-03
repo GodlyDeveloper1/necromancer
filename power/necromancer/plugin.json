@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "necromancer",
+  "version": "0.1.0",
+  "description": "Bring dead code back to life, the Kiro way: autopsy an abandoned repo, write the Kiro specs it never had, and guard its legacy contract while Kiro resurrects it.",
+  "author": {
+    "name": "Oladokun Olumide",
+    "url": "https://github.com/GodlyDeveloper1"
+  },
+  "keywords": [
+    "legacy",
+    "dead code",
+    "resurrect",
+    "abandoned",
+    "migrate",
+    "upgrade old",
+    "necromancer",
+    "autopsy",
+    "deprecated api",
+    "modernize"
+  ],
+  "homepage": "https://github.com/GodlyDeveloper1/necromancer",
+  "repository": "https://github.com/GodlyDeveloper1/necromancer",
+  "license": "MIT"
+}

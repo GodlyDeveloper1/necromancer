@@ -149,6 +149,68 @@
         "chatSessionId": "sess_6a15a335-2666-4c34-ab50-5cc77ee7b63b",
         "timestamp": 1796302008375
       }
+    ],
+    "4.1 Implement brace-depth scanner utilities (`findBlock`, `topLevelPairs`).": [
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796302584098
+      },
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796304714815
+      }
+    ],
+    "4.2 Implement entry-point detection, options, payload shapes (with one nested level), DOM hints.": [
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796304719163
+      },
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796308763095
+      }
+    ],
+    "4.3 Fixture test: simpleweather soul has entry `simpleWeather` (jquery-plugin) with options `location, woeid, unit, success, error` and payload `weather` including `temp, high, low, city, region, wind.speed, wind.direction, alt.temp, forecast`.": [
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796308767637
+      },
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796309033084
+      }
+    ],
+    "4.4 Property test 4 (soul round-trip, sorted keys).": [
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796309038322
+      },
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796309756466
+      }
+    ],
+    "4. Soul extraction": [
+      {
+        "executionId": "4806c7b2-1e76-4541-8dcf-7daad2ee819b",
+        "chatSessionId": "sess_40aa3421-f4f2-475f-a31a-53313c92c18e",
+        "timestamp": 1796309756586
+      }
+    ],
+    "5. Exhume": [
+      {
+        "executionId": "412dc204-1234-44a3-a1f0-2493c26bcde2",
+        "chatSessionId": "sess_53372e10-9e20-459d-b41b-d8af2ee15e9a",
+        "timestamp": 1796309872175
+      }
     ]
   }
 }

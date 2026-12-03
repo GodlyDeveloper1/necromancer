@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Necromancer — dead code rises</title>
+    <meta name="description" content="Point Necromancer at a dead GitHub repo. It performs an autopsy, captures the soul, and writes the Kiro specs that bring it back to life." />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,400;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="lantern" aria-hidden="true"><p class="lantern__text"></p></div>
+
+    <header class="bar">
+      <a class="bar__mark" href="/" aria-label="Necromancer home">NECRO<span>✝</span>MANCER</a>
+      <nav class="bar__nav" aria-label="Sections">
+        <a href="#how">How</a>
+        <a href="#power">Kiro power</a>
+        <a href="https://github.com/GodlyDeveloper1/necromancer" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -------------------------------------------------------------->
+      <section class="hero" id="top">
+        <p class="hero__kicker">Kiroween 2026 · Resurrection</p>
+        <h1 class="hero__title"><span class="line">Dead</span><span class="line">code</span><span class="line line--yolk">rises</span></h1>
+
+        <div class="ecg" aria-hidden="true">
+          <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <polyline class="ecg__line" points="" />
+            <circle class="ecg__dot" r="7" cx="0" cy="100" />
+          </svg>
+        </div>
+
+        <form class="dig" id="dig" autocomplete="off" novalidate>
+          <label class="dig__label" for="dig-url">Paste a dead GitHub repo</label>
+          <div class="dig__row">
+            <input class="dig__input" id="dig-url" name="url" type="url" inputmode="url" spellcheck="false"
+              placeholder="https://github.com/owner/repo" aria-describedby="dig-msg" />
+            <button class="dig__go" type="submit">Perform autopsy</button>
+          </div>
+          <button class="dig__demo" type="button" id="demo-corpse">Try the demo corpse: jquery.simpleWeather</button>
+          <p class="dig__msg" id="dig-msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"></div></div>
+
+      <!-- RESULTS (hidden until an autopsy returns) ------------------------->
+      <section class="results" id="results" hidden aria-live="polite">
+        <div class="cert">
+          <p class="cert__label">Death certificate</p>
+          <h2 class="cert__epitaph" id="epitaph"></h2>
+          <div class="cert__grid">
+            <div class="cert__vital"><span class="num" id="vitality">0</span><span class="unit">/100 vitality</span></div>
+            <div class="cert__counts" id="counts"></div>
+            <div class="cert__cause"><p class="cert__label">Cause of death</p><p id="cause"></p></div>
+          </div>
+        </div>
+
+        <h3 class="results__h">The graves</h3>
+        <div class="graves" id="graves"></div>
+
+        <div class="soulblock">
+          <h3 class="results__h results__h--bone">The soul <small>what its users still depend on</small></h3>
+          <div class="soul" id="soul"></div>
+        </div>
+
+        <div class="exhumed">
+          <div class="exhumed__head">
+            <h3 class="results__h">Exhumed for Kiro</h3>
+            <button class="exhumed__dl" id="download" type="button">Download .kiro</button>
+          </div>
+          <div class="exhumed__body">
+            <ul class="tree" id="tree" role="tablist" aria-label="Generated files"></ul>
+            <pre class="viewer" id="viewer" tabindex="0" role="tabpanel"></pre>
+          </div>
+          <p class="exhumed__next">Unzip into the repo, open it in Kiro, run <code>.kiro/specs/resurrection/tasks.md</code>.</p>
+        </div>
+      </section>
+
+      <!-- STORY ------------------------------------------------------------->
+      <section class="story story--blood" id="how">
+        <p class="story__n">01</p>
+        <h2 class="story__h">Most code has no specs.</h2>
+        <p class="story__p">Kiro is built around specs: requirements, design, tasks. But the code people inherit is old, undocumented, and broken by things that died around it: APIs switched off, CDNs gone, build tools that no longer install. You open it in Kiro and start from a blank chat.</p>
+      </section>
+
+      <section class="story story--void">
+        <p class="story__n">02</p>
+        <h2 class="story__h">The autopsy.</h2>
+        <p class="story__p">A grimoire of detectors finds every reason a repo no longer runs. Each finding has a file, a line, the evidence and a cure. Fatal, grave or haunting. The earliest fatal one is the cause of death.</p>
+        <div class="story__specimen" aria-hidden="true">
+          <span class="tag tag--blood">✝ dead-host:yql · 2019-01-03</span>
+          <span class="tag tag--blood">✝ build:gulp3-array-deps</span>
+          <span class="tag tag--yolk">⚠ insecure:http-script</span>
+          <span class="tag tag--ecto">~ deps:old-jquery</span>
+        </div>
+      </section>
+
+      <section class="story story--ecto">
+        <p class="story__n">03</p>
+        <h2 class="story__h">The soul.</h2>
+        <p class="story__p">Necromancer records the promise the project made: its entry points, option defaults and every field its callbacks hand back. That contract becomes steering Kiro always reads, and a JSON file every change is checked against.</p>
+      </section>
+
+      <section class="story story--yolk">
+        <p class="story__n">04</p>
+        <h2 class="story__h">Exhumed into Kiro.</h2>
+        <p class="story__p">Out come the specs the project never had: EARS requirements, a design with correctness properties, and tasks in the right order. Lock the soul with tests first, then cure each cause of death. Kiro runs them.</p>
+      </section>
+
+      <section class="story story--void">
+        <p class="story__n">05</p>
+        <h2 class="story__h">It stays alive.</h2>
+        <p class="story__p">A generated hook re-checks the soul on every save. Remove a field users depend on and Kiro says so right away. Reintroduce a dead API and it calls it a relapse.</p>
+      </section>
+
+      <section class="power" id="power">
+        <h2 class="power__h">Install the power</h2>
+        <ol class="power__steps">
+          <li>Kiro → Powers → <b>Add Custom Power</b></li>
+          <li><b>Import power from GitHub</b></li>
+          <li><code>github.com/GodlyDeveloper1/necromancer</code>, folder <code>power/necromancer</code></li>
+          <li>Say “this repo is dead, resurrect it”.</li>
+        </ol>
+        <pre class="power__cli"><code>npx -y github:GodlyDeveloper1/necromancer-mcp</code></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Necromancer · MIT · built with Kiro for Kiroween 2026</p>
+      <p><a href="https://github.com/GodlyDeveloper1/necromancer">Source</a> · <a href="https://github.com/GodlyDeveloper1/necromancer/tree/main/power/necromancer">Kiro power</a> · <a href="https://github.com/GodlyDeveloper1/necromancer/blob/main/LICENSE">License</a></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

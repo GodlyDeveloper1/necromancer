@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "necromancer": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:GodlyDeveloper1/necromancer-mcp"]
+    }
+  }
+}

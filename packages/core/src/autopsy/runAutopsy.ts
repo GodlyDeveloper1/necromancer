@@ -32,9 +32,18 @@ export function sortFindings(findings: Finding[]): Finding[] {
 }
 
 /** All findings produced by one rule over a repo (files iterated in sorted order). */
+/**
+ * Files Necromancer writes itself. They quote dead hosts as evidence, so they
+ * must never count as findings (otherwise an exhumed repo can never be alive).
+ */
+export function isNecromancerArtifact(path: string): boolean {
+  return path.startsWith('.kiro/') || path === 'NECROMANCER.md' || path === 'necromancer.soul.json';
+}
+
 function runRule(rule: Rule, repo: VirtualRepo): Finding[] {
   const findings: Finding[] = [];
   for (const path of [...repo.files.keys()].sort()) {
+    if (isNecromancerArtifact(path)) continue;
     if (!rule.appliesTo.test(path)) continue;
     const content = repo.files.get(path);
     if (content === undefined) continue;

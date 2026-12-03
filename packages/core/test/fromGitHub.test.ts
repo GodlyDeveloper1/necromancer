@@ -218,7 +218,7 @@ describe('fromGitHub', () => {
     await expect(fromGitHub('https://github.com/o/r', { fetchImpl })).rejects.toThrow(
       /4,?000 files limit/,
     );
-  });
+  }, 30_000); // building a 4,001-file tarball is slow on older machines
 
   it('throws a clear error naming the 25 MB limit before full extraction', async () => {
     // 26 MB of incompressible-ish text declared as one entry (entry.size
@@ -231,7 +231,7 @@ describe('fromGitHub', () => {
     await expect(fromGitHub('https://github.com/o/r', { fetchImpl })).rejects.toThrow(
       /25 MB size limit/,
     );
-  });
+  }, 30_000);
 
   it('is deterministic across two runs of the same mocked repo', async () => {
     const tarball = await makeTarball('repo-main', {

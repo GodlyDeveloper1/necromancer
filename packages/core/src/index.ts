@@ -17,3 +17,26 @@ export {
   deriveCauseOfDeath,
   buildEpitaph,
 } from './autopsy/runAutopsy.js';
+export { extractSoul, serialiseLiteral } from './soul/extract.js';
+export { serialiseSoul, parseSoul, canonicaliseSoul } from './soul/serialise.js';
+export { runAutopsy as autopsy } from './autopsy/runAutopsy.js';
+export { isNecromancerArtifact } from './autopsy/runAutopsy.js';
+export { renderRequirements } from './exhume/renderRequirements.js';
+export { renderDesign } from './exhume/renderDesign.js';
+export { renderTasks, designProperties } from './exhume/renderTasks.js';
+export {
+  renderProductSteering,
+  renderTechSteering,
+  renderStructureSteering,
+  renderSoulSteering,
+  renderDriftHook,
+  renderDeathCertificate,
+} from './exhume/renderSteering.js';
+export { exhume, planWrites, EXHUME_PATHS } from './exhume/exhume.js';
+export type { WritePlan } from './exhume/exhume.js';
+export { ears } from './exhume/ears.js';
+export { drift, diffSouls, flattenSoul, relapses, statusOf } from './drift/drift.js';
+export { resolveTarget, isGitHubUrl, explainFile } from './target.js';
+export type { Explanation } from './target.js';
+export { writeExhumation, readStoredSoul } from './io.js';
+export type { WriteResult } from './io.js';

@@ -1,0 +1,26 @@
+{
+  "name": "@necromancer/mcp",
+  "version": "0.1.0",
+  "description": "Necromancer MCP server: autopsy, exhume, explain and drift tools for Kiro's agent.",
+  "type": "module",
+  "bin": { "necromancer-mcp": "./dist/necromancer-mcp.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "tar": "^8.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@necromancer/core": "0.1.0",
+    "@types/node": "^20.14.0",
+    "fast-check": "^3.19.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "engines": { "node": ">=20" }
+}
