@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DEMO = 'https://github.com/monkeecreate/jquery.simpleWeather';
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 // ---------------------------------------------------------------- types
 type Severity = 'fatal' | 'grave' | 'haunting';
@@ -18,32 +19,24 @@ interface SoulEntry { kind: string; name: string; file: string; options: Record<
 interface Soul { entries: SoulEntry[]; dom: { classes: string[]; ids: string[] } }
 interface Result { repo: { owner: string; repo: string; url: string }; autopsy: Autopsy; soul: Soul; files: Record<string, string> }
 
-// ---------------------------------------------------------------- ECG
-const W = 1200;
-const MID = 100;
-const N = 241;
-const ecgWrap = $('.ecg');
+// ---------------------------------------------------------------- ECG inside the arch
+const W = 600, MID = 80, N = 181;
+const arch = $('.arch');
 const ecgLine = $('.ecg__line') as unknown as SVGPolylineElement;
 const ecgDot = $('.ecg__dot') as unknown as SVGCircleElement;
-
-function flat(i: number): number {
-  return MID + Math.sin(i * 0.9) * 0.8;
-}
-/** Repeating PQRST complex, period 60 samples. */
+const flat = (i: number) => MID + Math.sin(i * 0.8) * 0.7;
 function beat(i: number): number {
   const t = i % 60;
-  if (t >= 10 && t < 16) return MID - Math.sin(((t - 10) / 6) * Math.PI) * 12; // P
-  if (t === 20) return MID + 14; // Q
-  if (t === 22) return MID - 88; // R
-  if (t === 24) return MID + 38; // S
-  if (t >= 32 && t < 42) return MID - Math.sin(((t - 32) / 10) * Math.PI) * 22; // T
+  if (t >= 10 && t < 16) return MID - Math.sin(((t - 10) / 6) * Math.PI) * 9;
+  if (t === 20) return MID + 10;
+  if (t === 22) return MID - 66;
+  if (t === 24) return MID + 28;
+  if (t >= 32 && t < 42) return MID - Math.sin(((t - 32) / 10) * Math.PI) * 16;
   return MID;
 }
 const ys = Array.from({ length: N }, (_, i) => flat(i));
-function drawEcg(): void {
-  ecgLine.setAttribute('points', ys.map((y, i) => `${((i / (N - 1)) * W).toFixed(1)},${y.toFixed(1)}`).join(' '));
-}
-drawEcg();
+const draw = () => ecgLine.setAttribute('points', ys.map((y, i) => `${((i / (N - 1)) * W).toFixed(1)},${y.toFixed(1)}`).join(' '));
+draw();
 
 let dotTween: gsap.core.Tween | null = null;
 function runDot(alive: boolean): void {
@@ -51,7 +44,7 @@ function runDot(alive: boolean): void {
   if (REDUCED) return;
   const p = { x: 0 };
   dotTween = gsap.to(p, {
-    x: N - 1, duration: alive ? 2.4 : 6, ease: 'none', repeat: -1,
+    x: N - 1, duration: alive ? 2.2 : 5.5, ease: 'none', repeat: -1,
     onUpdate: () => {
       const i = Math.round(p.x);
       ecgDot.setAttribute('cx', String((i / (N - 1)) * W));
@@ -63,63 +56,65 @@ runDot(false);
 
 function setAlive(alive: boolean): void {
   const target = Array.from({ length: N }, (_, i) => (alive ? beat(i) : flat(i)));
-  ecgWrap.classList.toggle('is-alive', alive);
-  if (REDUCED) {
-    target.forEach((y, i) => (ys[i] = y));
-    drawEcg();
-    return;
-  }
+  arch.classList.toggle('is-alive', alive);
+  $('#status').textContent = alive ? 'Pulse restored · spec written' : 'No pulse detected';
+  if (REDUCED) { target.forEach((y, i) => (ys[i] = y)); draw(); return; }
   const from = [...ys];
   const s = { t: 0 };
   gsap.to(s, {
-    t: 1, duration: 1.1, ease: 'power3.out',
+    t: 1, duration: 1.2, ease: 'power3.out',
     onUpdate: () => {
-      for (let i = 0; i < N; i++) {
-        const k = gsap.utils.clamp(0, 1, s.t * 1.6 - (i / N) * 0.6); // sweep left to right
-        ys[i] = from[i] + (target[i] - from[i]) * k;
-      }
-      drawEcg();
+      for (let i = 0; i < N; i++) ys[i] = from[i] + (target[i] - from[i]) * gsap.utils.clamp(0, 1, s.t * 1.6 - (i / N) * 0.6);
+      draw();
     },
-    onComplete: () => { target.forEach((y, i) => (ys[i] = y)); drawEcg(); },
   });
   runDot(alive);
 }
 
-// ---------------------------------------------------------------- marquee
-const DEAD = ['YQL † 2019', 'Google Feed API † 2016', 'Parse † 2017', 'Flash † 2020', 'Freebase † 2016', 'Twitter API v1 † 2013', 'Google Maps v2 † 2013', 'Bower † retired', 'Gulp 3 † rejected'];
-const track = $('.marquee__track');
-track.innerHTML = [...DEAD, ...DEAD].map((d) => `<span>${d}</span><span aria-hidden="true">✝</span>`).join('');
-if (!REDUCED) gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
-
-// ---------------------------------------------------------------- lantern
-const lantern = $('.lantern');
-$('.lantern__text').textContent = Array(14).fill('here lies code nobody wrote a spec for').join(' · ');
-if (!REDUCED && window.matchMedia('(hover: hover)').matches) {
-  window.addEventListener('pointermove', (e) => {
-    if (e.clientX < 2 && e.clientY < 2) return;
-    lantern.style.clipPath = `circle(120px at ${e.clientX}px ${e.clientY}px)`;
-  });
-  document.addEventListener('pointerleave', () => (lantern.style.clipPath = 'circle(0px at 50% 50%)'));
+// ---------------------------------------------------------------- intro motion
+function splitWords(el: HTMLElement): void {
+  el.innerHTML = el.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, '<span>$1</span>');
 }
+document.querySelectorAll<HTMLElement>('.hero__title .split').forEach(splitWords);
 
-// ---------------------------------------------------------------- hero + story motion
 if (!REDUCED) {
-  gsap.from('.hero__title .line', { yPercent: 105, duration: 0.9, ease: 'power3.out', stagger: 0.09 });
-  gsap.from('.hero__kicker, .dig', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', delay: 0.45, stagger: 0.1 });
-  gsap.utils.toArray<HTMLElement>('.story').forEach((s) => {
-    gsap.from(s.querySelectorAll('.story__n, .story__h, .story__p, .story__specimen'), {
-      y: 80, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08,
-      scrollTrigger: { trigger: s, start: 'top 75%' },
-    });
-    gsap.to(s.querySelector('.story__n'), { yPercent: -40, ease: 'none', scrollTrigger: { trigger: s, scrub: true } });
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+  tl.from('.hero .eyebrow', { y: 16, opacity: 0, duration: 0.6 })
+    .from('.hero__title .split > span', { yPercent: 110, duration: 1, stagger: 0.06 }, '-=0.3')
+    .from('.hero__sub', { y: 20, opacity: 0, duration: 0.7 }, '-=0.6');
+
+  const archPath = document.querySelector('.arch__path') as SVGPathElement;
+  const len = archPath.getTotalLength();
+  gsap.set(archPath, { strokeDasharray: len, strokeDashoffset: len });
+  tl.to(archPath, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, '-=0.5')
+    .from('.arch__inner > *', { y: 24, opacity: 0, duration: 0.6, stagger: 0.07 }, '-=1.1');
+
+  gsap.utils.toArray<HTMLElement>('.stats__num').forEach((el) => {
+    const end = Number(el.dataset.count ?? 0);
+    const o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => (el.textContent = String(Math.round(o.v))) });
   });
-  gsap.from('.power__steps li', { x: -60, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '.power', start: 'top 70%' } });
+  gsap.from('.stats li', { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 90%' } });
+
+  gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
+    if (el.closest('.hero')) return;
+    gsap.from(el, { y: 60, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+  gsap.from('.step__viz > *', {
+    x: -16, opacity: 0, duration: 0.45, stagger: 0.04, ease: 'power2.out',
+    scrollTrigger: { trigger: '.steps', start: 'top 70%' },
+  });
+  gsap.from('.codecard__body', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: { trigger: '.codecard', start: 'top 80%' } });
 }
 
-// ---------------------------------------------------------------- helpers
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const GLYPH: Record<Severity, string> = { fatal: '✝', grave: '⚠', haunting: '~' };
+// ---------------------------------------------------------------- marquee
+const DEAD = ['Yahoo YQL 2019', 'Google Feed API 2016', 'Parse 2017', 'Flash 2020', 'Freebase 2016', 'Twitter API v1 2013', 'Google Maps v2 2013', 'Bower', 'Gulp 3'];
+const track = $('.marquee__track');
+track.innerHTML = [...DEAD, ...DEAD].map((d) => `<span>${d}</span><span class="x">✝</span>`).join('');
+if (!REDUCED) gsap.to(track, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
 
+// ---------------------------------------------------------------- results
+const SEV_LABEL: Record<Severity, string> = { fatal: 'Fatal', grave: 'Grave', haunting: 'Haunt' };
 interface Group { ruleId: string; severity: Severity; title: string; cure: string; diedOn?: string; hits: Finding[] }
 function group(findings: Finding[]): Group[] {
   const m = new Map<string, Group>();
@@ -132,45 +127,65 @@ function group(findings: Finding[]): Group[] {
   return [...m.values()].sort((a, b) => rank[a.severity] - rank[b.severity] || a.ruleId.localeCompare(b.ruleId));
 }
 
-// ---------------------------------------------------------------- render results
+function countUp(el: HTMLElement, to: number, from = 0): void {
+  if (REDUCED) { el.textContent = String(to); return; }
+  const o = { v: from };
+  gsap.to(o, { v: to, duration: 1.4, ease: 'power3.out', onUpdate: () => (el.textContent = String(Math.round(o.v))) });
+}
+
 function render(r: Result): void {
   const a = r.autopsy;
   const section = $('#results');
   section.hidden = false;
 
   $('#epitaph').textContent = a.epitaph;
-  const vital = $('#vitality');
-  $('#counts').innerHTML = (['fatal', 'grave', 'haunting'] as const)
-    .map((s) => `<div class="count count--${s}"><b>${a.counts[s]}</b>${GLYPH[s]} ${s}</div>`).join('');
-  const c = a.causeOfDeath;
-  $('#cause').innerHTML = c ? `${esc(c.title)}${c.diedOn ? ` <br><small>${esc(c.diedOn)}</small>` : ''}<br><code>${esc(c.file)}:${c.line}</code>` : 'Undetermined. It may not be dead.';
+  $('#arch-name').textContent = a.meta.name;
+  const years = /(\d{4})–(\d{4})/.exec(a.epitaph);
+  const cause0 = a.causeOfDeath;
+  $('#arch-dates').textContent = [years ? `${years[1]} – ${years[2]}` : '', cause0 ? `died of ${cause0.ruleId}` : 'no fatal cause'].filter(Boolean).join(' · ');
 
-  // graves: one per rule
+  // ring gauge
+  const ring = $('.ring');
+  ring.classList.toggle('is-high', a.vitality >= 60);
+  const C = 540.35;
+  const bar = document.querySelector('.ring__bar') as SVGCircleElement;
+  const offset = C * (1 - Math.max(a.vitality, 1.5) / 100);
+  if (REDUCED) bar.style.strokeDashoffset = String(offset);
+  else gsap.fromTo(bar, { strokeDashoffset: C }, { strokeDashoffset: offset, duration: 1.6, ease: 'power3.out', delay: 0.2 });
+  countUp($('#vitality'), a.vitality, 100);
+
+  // cause
+  const c = a.causeOfDeath;
+  $('#cause-title').textContent = c ? c.title : 'Undetermined';
+  $('#cause-meta').innerHTML = c ? `${c.diedOn ? `<b>† ${esc(c.diedOn)}</b> · ` : ''}${esc(c.file)}:${c.line}` : 'No fatal finding. It may only be sleeping.';
+  $('#cause-code').textContent = c ? c.evidence : '';
+  $('#cause-code').hidden = !c;
+
+  countUp($('#n-fatal'), a.counts.fatal);
+  countUp($('#n-grave'), a.counts.grave);
+  countUp($('#n-haunt'), a.counts.haunting);
+
+  // findings
   const groups = group(a.findings);
-  $('#graves').innerHTML = groups.length
-    ? groups.map((g) => {
-        const first = g.hits[0];
-        return `<article class="grave grave--${g.severity}">
-          <p class="grave__sev">${GLYPH[g.severity]} ${g.severity}</p>
-          <h4 class="grave__title">${esc(g.title)}</h4>
-          ${g.diedOn ? `<p class="grave__date">† ${esc(g.diedOn)}</p>` : ''}
-          <p class="grave__where">${esc(first.file)}:${first.line}${g.hits.length > 1 ? ` +${g.hits.length - 1} more` : ''}</p>
-          <p class="grave__ev">${esc(first.evidence)}</p>
-          <p class="grave__cure"><b>Cure</b> ${esc(g.cure)}</p>
-        </article>`;
-      }).join('')
-    : '<p class="graves__more">No graves. This repo might just be sleeping.</p>';
+  $('#findings').innerHTML = groups.length
+    ? groups.map((g) => `<li class="finding finding--${g.severity}">
+        <span class="finding__sev">${SEV_LABEL[g.severity]}</span>
+        <span class="finding__title">${esc(g.title)}</span>
+        <span class="finding__where">${esc(g.hits[0].file)}:${g.hits[0].line}${g.hits.length > 1 ? `  +${g.hits.length - 1} more` : ''}${g.diedOn ? `  · † ${esc(g.diedOn)}` : ''}</span>
+        <span class="finding__cure"><b>Cure</b> ${esc(g.cure)}</span>
+      </li>`).join('')
+    : '<li class="finding"><span class="finding__title">No findings.</span></li>';
 
   // soul
   const soul = r.soul;
   const entries = soul.entries.map((e) => {
-    const opts = Object.keys(e.options).sort().map((k) => `<span class="tag">${esc(k)} = ${esc(e.options[k] || "''")}</span>`).join('');
-    const pays = Object.keys(e.payloads).sort().map((p) => `<p class="soul__group">payload · ${esc(p)} · ${e.payloads[p].length} fields</p><div class="soul__tags">${e.payloads[p].map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>`).join('');
-    return `<div class="soul__entry"><p class="soul__name">${esc(e.name)} <small>(${esc(e.kind)}, ${esc(e.file)})</small></p>${opts ? `<p class="soul__group">options</p><div class="soul__tags">${opts}</div>` : ''}${pays}</div>`;
+    const opts = Object.keys(e.options).sort().map((k) => `<span class="chip chip--opt">${esc(k)}${e.options[k] && e.options[k] !== 'function' ? ` = ${esc(e.options[k])}` : ''}</span>`).join('');
+    const pays = Object.keys(e.payloads).sort().map((p) => `<p class="soul__group">${esc(p)} · ${e.payloads[p].length} fields</p><div class="chips">${e.payloads[p].map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>`).join('');
+    return `<div class="soul__entry"><p class="soul__name">${esc(e.name)} <small>${esc(e.kind)} · ${esc(e.file)}</small></p>${opts ? `<p class="soul__group">options</p><div class="chips">${opts}</div>` : ''}${pays}</div>`;
   }).join('');
   const dom = soul.dom.classes.length || soul.dom.ids.length
-    ? `<p class="soul__group">DOM</p><div class="soul__tags">${[...soul.dom.classes.map((x) => `.${x}`), ...soul.dom.ids.map((x) => `#${x}`)].map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '';
-  $('#soul').innerHTML = entries + dom || '<p>No public contract detected automatically. Kiro will help you write it down.</p>';
+    ? `<p class="soul__group">DOM</p><div class="chips">${[...soul.dom.classes.map((x) => `.${x}`), ...soul.dom.ids.map((x) => `#${x}`)].map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : '';
+  $('#soul').innerHTML = entries + dom || '<p class="tile__hint">No public contract detected automatically. Kiro will help you write it down.</p>';
 
   // files
   const ORDER = ['NECROMANCER.md', '.kiro/specs/resurrection/requirements.md', '.kiro/specs/resurrection/design.md', '.kiro/specs/resurrection/tasks.md', '.kiro/steering/soul.md'];
@@ -189,55 +204,44 @@ function render(r: Result): void {
   show(paths[0]);
   $('#download').onclick = () => void downloadKiro(r.files, r.repo.repo);
 
-  // motion
   setAlive(true);
-  const v = { n: 100 };
-  if (REDUCED) vital.textContent = String(a.vitality);
-  else gsap.to(v, { n: a.vitality, duration: 1.6, ease: 'power3.out', onUpdate: () => (vital.textContent = String(Math.round(v.n))) });
-
   section.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
   if (!REDUCED) {
     ScrollTrigger.refresh();
-    gsap.from('.cert', { y: 60, opacity: 0, duration: 0.8, ease: 'power3.out' });
-    ScrollTrigger.batch('.grave', {
-      start: 'top 92%',
-      onEnter: (els) => gsap.fromTo(els, { y: 120, rotate: () => gsap.utils.random(-6, 6), opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.07 }),
-    });
-    gsap.from('.soul .tag', { y: 40, opacity: 0, duration: 0.5, ease: 'power3.out', stagger: 0.015, scrollTrigger: { trigger: '.soulblock', start: 'top 75%' } });
-    gsap.from('.tree li', { yPercent: 100, opacity: 0, duration: 0.4, ease: 'power3.out', stagger: 0.04, scrollTrigger: { trigger: '.exhumed', start: 'top 80%' } });
+    gsap.from('.results .section-head', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' });
+    gsap.from('.bento .tile', { y: 50, opacity: 0, scale: 0.98, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.15 });
+    ScrollTrigger.batch('.finding', { start: 'top 95%', onEnter: (els) => gsap.from(els, { x: -24, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' }) });
+    gsap.from('#soul .chip', { scale: 0.6, opacity: 0, duration: 0.35, stagger: 0.012, ease: 'back.out(2)', scrollTrigger: { trigger: '.tile--soul', start: 'top 80%' } });
   }
 }
 
 // ---------------------------------------------------------------- form
-const form = $('#dig') as HTMLFormElement;
+const form = $('#dig-form') as HTMLFormElement;
 const input = $('#dig-url') as HTMLInputElement;
 const go = form.querySelector('.dig__go') as HTMLButtonElement;
 const msg = $('#dig-msg');
 const LINES = ['Opening the coffin…', 'Reading the grimoire…', 'Dating the time of death…', 'Weighing the soul…', 'Writing the specs it never had…'];
-
-function say(text: string, error = false): void {
-  msg.textContent = text;
-  msg.classList.toggle('is-error', error);
-}
+const say = (text: string, error = false) => { msg.textContent = text; msg.classList.toggle('is-error', error); };
 
 async function dig(raw: string): Promise<void> {
-  const ref = parseGitHubUrl(raw);
+  const value = raw.trim().replace(/^(?!https?:\/\/)(github\.com\/)/, 'https://$1');
+  const ref = parseGitHubUrl(value);
   if (!ref) {
-    say('Nothing buried here. Paste a public https://github.com/owner/repo URL.', true);
+    say('Nothing buried here. Paste a public github.com/owner/repo URL.', true);
     if (!REDUCED) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); }
     return;
   }
-  input.value = ref.url;
+  input.value = ref.url.replace('https://', '');
   go.disabled = true;
   let i = 0;
   say(LINES[0]);
-  const ticker = setInterval(() => say(LINES[++i % LINES.length]), 1400);
+  const ticker = setInterval(() => say(LINES[++i % LINES.length]), 1300);
   try {
     const res = await fetch(`/api/autopsy?url=${encodeURIComponent(ref.url)}`);
     const body = await res.json();
     if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
     history.replaceState(null, '', `?repo=${ref.owner}/${ref.repo}`);
-    say(`It is ready to live. ${Object.keys(body.files).length} files exhumed.`);
+    say(`${Object.keys(body.files).length} files exhumed. Scroll down.`);
     render(body as Result);
   } catch (err) {
     say(err instanceof Error ? err.message : 'The crypt is busy. Try again in a minute.', true);
@@ -248,7 +252,7 @@ async function dig(raw: string): Promise<void> {
 }
 
 form.addEventListener('submit', (e) => { e.preventDefault(); void dig(input.value); });
-$('#demo-corpse').addEventListener('click', () => { input.value = DEMO; void dig(DEMO); });
+$('#demo-corpse').addEventListener('click', () => { input.value = DEMO.replace('https://', ''); void dig(DEMO); });
 
 const deep = new URLSearchParams(location.search).get('repo');
 if (deep) { input.value = deep; void dig(deep); }

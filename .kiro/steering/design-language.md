@@ -3,37 +3,29 @@ inclusion: fileMatch
 fileMatchPattern: ["web/**/*.ts", "web/**/*.css", "web/**/*.html"]
 ---
 
-# The Graveyard — design language
+# The Graveyard — design language (v2)
 
-The site must not look AI-generated or templated. No glassmorphism, no purple gradients, no hero-with-three-cards, no emoji icons, no shadows, no grey backgrounds, no linear gradients. Flat, solid, loud.
+References: hyperbridge.network (black canvas, faint grid, big sentence-case headline, large rounded cards, icon stat row, framed code panel) and the Allowance bento (black / yellow / white tiles, Montserrat, big thin numbers, ring gauge, heavy motion). Not templated: no hero-with-three-cards, no glassmorphism, no emoji icons.
 
-## Palette (primaries only, plus bone and void)
-- `--void: #0A0A0A` page background
-- `--bone: #F4F1E8` main text / paper
-- `--blood: #FF2A1F` fatal, alive heartbeat, CTAs
-- `--yolk: #FFD400` grave, highlights, the "resurrected" state
-- `--ecto: #1F4BFF` haunting, links, soul data
-Solid fills only. Borders are 2px solid. Each section owns one primary colour as a full-bleed block.
+## Hard rules
+- No gradients, no drop shadows, no grey background fills. Solid colours only; depth comes from 1px lines and spacing.
+- Primary colours only for accents: yolk `#FFD400` (main accent, alive), blood `#FF2A1F` (fatal, dead), ecto `#3D6BFF` (haunting). Ink `#060606` canvas, card `#0C0C0C`, bone `#F4F1E8` text, dim `#A7A49B` secondary text.
+- Lines: `rgba(244,241,232,.12)` default, `.28` on hover/emphasis. Faint 96px grid on the canvas via an SVG pattern (hard lines).
 
 ## Type
-- **Montserrat** only (Google Fonts, weights 200, 400, 800, 900).
-- Headlines: 900, uppercase, tight tracking (-0.04em), huge (clamp 3.5rem → 11rem).
-- Data and numbers: 200 weight, very large ("7 FATAL").
-- Epitaphs: 400 italic, centered, like engraving.
+- Montserrat: 700 for headlines (sentence case, tracking -0.045em), 200 for big numbers, 400/500 body.
+- JetBrains Mono for labels (uppercase, 0.16–0.2em tracking, 0.7rem), code, paths and statuses.
 
-## Signature elements
-1. **The ECG line.** A single SVG polyline across the hero. Flatline (blood red) while the repo is dead; when the autopsy finishes and specs are generated it spikes into a heartbeat and turns yolk.
-2. **Tombstones.** Each fatal finding is a tombstone card (rounded top, square bottom, 2px bone border) that rises out of the ground on scroll (GSAP ScrollTrigger, `y: 120 → 0`, slight random rotation settling to 0).
-3. **The soul.** The legacy contract renders as floating ecto-blue tags that drift upward slowly and lock into a grid when you scroll to them.
-4. **Exhume reveal.** Generated files appear as a file tree that "digs up": each line slides up from a mask with a 40ms stagger.
-5. **Cursor lantern.** A soft circular reveal (solid, not gradient: use a hard-edged circle mask) that shows faint epitaph text hidden in the void background.
+## Shapes
+- Cards and tiles: 28px radius. Inner panels: 18px. Pills: fully round.
+- Signature element: the **arch** — a tombstone-shaped portal (SVG path, 1.5px stroke) holding "Here lies …", the ECG line and the input. Its stroke draws in on load and turns yolk when the repo is resurrected.
+- Results are a **bento**: vitality ring (4 cols × 2 rows), cause of death (8 cols, red outline), three count tiles, findings (7), soul chips (5), exhumed files (12).
 
-## Motion rules
-- Every section has a scroll-linked entrance. Use GSAP + ScrollTrigger; `prefers-reduced-motion` disables all of it and shows final states.
-- Durations 0.4–0.9s, `power3.out`. No bouncy springs.
-- Marquee band of dead APIs ("YQL † 2019 · GOOGLE FEED API † 2016 · PARSE † 2017 · FLASH † 2020") scrolling at the section breaks.
+## Motion (GSAP + ScrollTrigger)
+- Headline words rise from a mask (stagger 0.06), arch stroke draws (1.6s), stats count up on scroll.
+- ECG: flatline (blood) morphs into PQRST heartbeat (yolk) sweeping left to right.
+- Bento tiles rise with stagger; ring gauge sweeps; numbers count; chips pop.
+- 0.4–1.6s, power3/power4 out. `prefers-reduced-motion` shows final states.
 
-## Layout
-- Asymmetric grid: 12 columns, content often offset (cols 2–9), big numbers bleeding off the edge.
-- Mobile first; works at 360px.
-- Accessibility: contrast AA on all text, focus rings in yolk, every animation has a static fallback.
+## Accessibility
+- AA contrast on all text, yolk focus rings, works at 360px.
