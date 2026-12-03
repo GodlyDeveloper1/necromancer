@@ -1,7 +1,7 @@
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { create as tarCreate } from 'tar';
 import { Readable } from 'node:stream';
 import { fromGitHub, parseGitHubUrl } from '../src/index.js';
@@ -247,5 +247,52 @@ describe('fromGitHub', () => {
     expect([...a.files.keys()]).toEqual([...b.files.keys()]);
     for (const [k, v] of a.files) expect(b.files.get(k)).toBe(v);
     expect(a.meta.warnings).toEqual(b.meta.warnings);
+  });
+});
+
+// ─── Global-fetch stub (no fetchImpl arg) ───────────────────────────────────
+
+describe('fromGitHub — vi.stubGlobal fetch (no fetchImpl argument)', () => {
+  it('uses globalThis.fetch by default and succeeds with stubbed network', async () => {
+    // Build a minimal tarball the same way the other tests do.
+    const tarball = await makeTarball('stubtest-main', {
+      'hello.md': '# hello\nworld\n',
+    });
+
+    const mockFn = (async (url: string | URL | Request, _init?: RequestInit) => {
+      const href = typeof url === 'string' ? url : url instanceof URL ? url.href : (url as Request).url;
+      if (API_URL_RE.test(href)) {
+        return new Response(
+          JSON.stringify({
+            name: 'stubtest',
+            description: 'stub desc',
+            stargazers_count: 7,
+            default_branch: 'main',
+            created_at: '2020-01-01T00:00:00Z',
+            pushed_at: '2021-06-01T00:00:00Z',
+            license: { spdx_id: 'ISC', name: 'ISC License' },
+          }),
+          { status: 200 },
+        );
+      }
+      if (Codeload_URL_RE.test(href)) {
+        return new Response(new Uint8Array(tarball), { status: 200 });
+      }
+      return new Response('stub: unexpected URL', { status: 500 });
+    }) as unknown as typeof fetch;
+
+    vi.stubGlobal('fetch', mockFn);
+    try {
+      // No fetchImpl passed — must fall through to globalThis.fetch.
+      const repo = await fromGitHub('https://github.com/stub/stubtest');
+      expect(repo.files.get('hello.md')).toBe('# hello\nworld\n');
+      expect(repo.meta.name).toBe('stubtest');
+      expect(repo.meta.stars).toBe(7);
+      expect(repo.meta.license).toBe('ISC');
+      expect(repo.meta.firstCommit).toBe('2020-01-01T00:00:00Z');
+      expect(repo.meta.lastCommit).toBe('2021-06-01T00:00:00Z');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
