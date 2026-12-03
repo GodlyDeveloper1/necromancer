@@ -1724,7 +1724,7 @@ function isCallArgument(body, name) {
   const re = new RegExp(`\\(\\s*${name}\\s*[,)]`);
   return re.test(body);
 }
-function extractPayloads(body) {
+function extractPayloads(body, mode = "callback") {
   const keys = /* @__PURE__ */ new Map();
   const topProps = /* @__PURE__ */ new Map();
   const add = (obj, key, isTop, emit) => {
@@ -1768,7 +1768,7 @@ function extractPayloads(body) {
   for (const [obj, set] of keys) {
     const top = topProps.get(obj) ?? /* @__PURE__ */ new Set();
     if (top.size < 5) continue;
-    if (!isCallArgument(body, obj)) continue;
+    if (mode === "callback" ? !isCallArgument(body, obj) : !new RegExp(`\\breturn\\s+${obj}\\s*;`).test(body)) continue;
     out[obj] = [...set].sort();
   }
   return out;
@@ -1801,6 +1801,24 @@ function collectSelectors(src) {
   }
   return { classes, ids };
 }
+function payloadsWithHelpers(body, fileSrc) {
+  const out = extractPayloads(body);
+  const helperCall = /\.\w+\(\s*(\w+)\(/g;
+  let m;
+  const helpers = /* @__PURE__ */ new Set();
+  while ((m = helperCall.exec(body)) !== null) helpers.add(m[1]);
+  for (const name of [...helpers].sort()) {
+    const decl = new RegExp(`function\\s+${name}\\s*\\([^)]*\\)\\s*\\{`).exec(fileSrc);
+    if (!decl) continue;
+    const block = findBlock(fileSrc, decl.index + decl[0].length - 1);
+    if (!block) continue;
+    const found = extractPayloads(fileSrc.slice(block.start + 1, block.end), "returned");
+    for (const [obj, keys] of Object.entries(found)) {
+      out[obj] = [.../* @__PURE__ */ new Set([...out[obj] ?? [], ...keys])].sort();
+    }
+  }
+  return out;
+}
 function extractSoul(repo) {
   const rawEntries = [];
   const classes = /* @__PURE__ */ new Set();
@@ -1826,7 +1844,7 @@ function extractSoul(repo) {
       name: e.name,
       file: e.file,
       options: extractOptions(e.body),
-      payloads: extractPayloads(e.body)
+      payloads: payloadsWithHelpers(e.body, repo.files.get(e.file) ?? "")
     });
   }
   entries.sort(

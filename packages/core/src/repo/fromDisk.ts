@@ -153,9 +153,16 @@ export async function fromDisk(path: string): Promise<VirtualRepo> {
 
   if (await pathExists(join(path, '.git'))) {
     const url = await runGit(path, ['config', '--get', 'remote.origin.url']);
-    if (url) meta.url = url;
+    if (url) {
+      meta.url = url;
+      // Prefer the project's real name over whatever the local folder is called.
+      const m = /[/:]([\w.-]+?)(?:\.git)?\/?$/.exec(url);
+      if (m) meta.name = m[1];
+    }
     const last = await runGit(path, ['log', '--format=%cI', '-1']);
-    const first = await runGit(path, ['log', '--format=%cI', '--reverse', '-1']);
+    // `--reverse -1` would return the newest commit (git limits before reversing),
+    // so take the first line of the full reversed list instead.
+    const first = (await runGit(path, ['log', '--format=%cI', '--reverse']))?.split('\n')[0];
     if (last) meta.lastCommit = last;
     if (first) meta.firstCommit = first;
   }

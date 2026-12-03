@@ -222,3 +222,25 @@ describe('soul extraction properties', () => {
     };
   }
 });
+
+describe('payloads built by a helper (refactor is not drift)', () => {
+  it('follows options.success(buildX(...)) into a same-file helper that returns the payload', () => {
+    const src = `
+(function($){
+  function buildWeather(d) {
+    var weather = {};
+    weather.temp = d.t; weather.city = d.c; weather.high = d.h; weather.low = d.l; weather.code = d.k;
+    weather.wind = {speed: d.s, direction: d.dir};
+    return weather;
+  }
+  $.extend({
+    simpleWeather: function(options){
+      options = $.extend({ location: '', unit: 'f', success: function(w){}, error: function(m){} }, options);
+      fetch('x').then(function(d){ options.success(buildWeather(d)); });
+    }
+  });
+})(jQuery);`;
+    const soul = extractSoul({ files: new Map([['p.js', src]]), meta: { name: 'p', warnings: [] } });
+    expect(soul.entries[0].payloads.weather).toEqual(['city', 'code', 'high', 'low', 'temp', 'wind.direction', 'wind.speed']);
+  });
+});
